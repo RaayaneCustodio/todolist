@@ -10,19 +10,21 @@ class TarefaController extends Controller
 
     public function index()
     {
-        return view(view:'home');
+        $tarefas = Tarefa::latest()->get();
+        return view('tarefas.index', ['tarefas' => $tarefas]);
     }
 
 
     public function create()
     {
-
+         return view('tarefas.criar');
     }
 
 
     public function store(Request $request)
     {
-   
+        Tarefa::create(['nomeTarefa' => $request -> nomeTarefa, 'descricao'=>$request -> descricao]);
+        return redirect('/');
     }
 
 
@@ -40,12 +42,15 @@ class TarefaController extends Controller
 
     public function update(Request $request, Tarefa $tarefa)
     {
-
+        $tarefa -> concluida = true;
+        $tarefa -> save();
+        return redirect('/');
     }
 
 
     public function destroy(Tarefa $tarefa)
     {
-
+        $tarefa -> delete();
+        return redirect('/');
     }
 }

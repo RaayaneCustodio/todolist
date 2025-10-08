@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nomeTarefa');
             $table->string('descricao');
-            $table->boolean('concluido');
+            $table->boolean('concluida');
             $table->timestamps();
         });
     }
