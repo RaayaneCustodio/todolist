@@ -42,6 +42,7 @@ class TarefaController extends Controller
 
     public function update(Request $request, Tarefa $tarefa)
     {
+
         $tarefa -> concluida = true;
         $tarefa -> save();
         return redirect('/');

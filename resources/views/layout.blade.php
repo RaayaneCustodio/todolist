@@ -8,7 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
+<body class="corpo">
     <header></header>
     <main class="secao-principal">
         <div class="container">
