@@ -28,14 +28,14 @@
     <form method="POST" action="/tarefas/{{ $tarefa->id }}">
         @csrf
         @method('PATCH')
-        <button type="submit">Concluir</button>
+        <button class="botao" type="submit">Concluir</button>
     </form>
     @endif
 
     <form method="POST" action="/tarefas/{{ $tarefa->id }}">
         @csrf
         @method('DELETE')
-        <button type="submit">Deletar</button>
+        <button class="botao" type="submit">Deletar</button>
     </form>
 </div>
 
